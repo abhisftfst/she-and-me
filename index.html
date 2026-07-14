@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fdf6f6; 
+            font-family: 'Comfortaa', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 15px;
+        }
+
+        /* --- MAIN DIARY CONTAINER --- */
+        #main-content {
+            text-align: center;
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .anniversary-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: #4a4a4a;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .diary-book {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(181, 131, 141, 0.15);
+            border-left: 12px solid #b5838d; 
+            text-align: left;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .diary-page {
+            display: none; 
+            width: 100%;
+        }
+
+        /* --- COVER LAYOUT --- */
+        .diary-cover-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            margin-bottom: 15px;
+            background-color: #f5e6e8; 
+            display: block;
+        }
+
+        .diary-caption {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 1.05rem;
+            color: #6c757d;
+            line-height: 1.5;
+            font-style: italic;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* --- LETTERS AND TEXT CONTENT --- */
+        .letter-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: #b5838d;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-bottom: 1px dashed #b5838d;
+            padding-bottom: 5px;
+        }
+
+        .letter-body {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 1rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+            white-space: pre-line;
+            text-align: justify;
+        }
+
+        /* --- COMIC GALLERY STREAMS --- */
+        .comic-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .comic-panel-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: #f5e6e8;
+            display: block;
+        }
+
+        /* --- LIVE TIMER MATRIX --- */
+        .timer-container {
+            background-color: #fdf6f6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: inset 0 2px 6px rgba(181, 131, 141, 0.08);
+        }
+
+        .timer-title {
+            font-size: 0.85rem;
+            color: #b5838d;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timer-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #4a4a4a;
+            font-weight: 700;
+        }
+
+        /* --- SCRATCH ELEMENT FRAMES --- */
+        .scratch-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 4/3;
+            margin: 0 auto 15px auto;
+            user-select: none;
+            -webkit-user-select: none;
+            background-color: #f5e6e8;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .scratch-target-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: crosshair;
+        }
+
+        .scratch-hint {
+            text-align: center;
+            color: #b5838d;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .promise-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #b5838d;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #e5c1c5;
+            display: none; 
+        }
+
+        .final-heartfelt-note {
+            margin-top: 15px;
+            padding-top: 15px;
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 1rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+            text-align: justify;
+            display: none; 
+        }
+
+        /* --- NAVIGATION BUTTONS --- */
+        .diary-btn {
+            background-color: #b5838d;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 0.85rem;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 15px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <div class="anniversary-text">
+            happy anniversary my favourite person 💋💋💋🙃
+        </div>
+
+        <div class="diary-book">
+            
+            <div id="diary-page-1" class="diary-page" style="display: block;">
+                <img class="diary-cover-img auto-img" src="./1000180366.jpg" data-base="1000180366" alt="Cover Image">
+                <div class="diary-caption">it all started from here babee🙃💋</div>
+                <div style="text-align: center;">
+                    <button class="diary-btn" onclick="navigateToPage(2)">Next Page ➔</button>
+                </div>
+            </div>
+
+            <div id="diary-page-2" class="diary-page">
+                <div class="letter-heading">To My Ponn... ❤️</div>
+                <div class="letter-body">
+                    kunjaah nnod shemikkanam nteh ponn njn nteh lifil koreeh mistakes chythittund nteh ponnind arinjond ithuvare onnum chythittillah nteh kunjineh ariyaandaahnenkil ariyaand koreeh karayachittund 
+                    
+                    I know njn nteh ponnin pattiya aal alla enn but all I can do is love you endlessly ponnah aa kaaryam maathrey enneh kond pattoll nth chyaanah ponnineh onn happy aakkan koodeh pattittillah sorry ponnah ennod shemikkanam 
+                    
+                    innumuthal nteh ponn njn chythah thettokke shemich oru puthiya aal aayi kaananam ellaathinum sorry
+                </div>
+                <div class="btn-group">
+                    <button class="diary-btn" onclick="navigateToPage(1)">Back</button>
+                    <button class="diary-btn" onclick="navigateToPage(3)">Next Page ➔</button>
+                </div>
+            </div>
+
+            <div id="diary-page-3" class="diary-page">
+                <div class="letter-heading" style="text-align:center;">Our Kuttu Love Story 🙈❤️</div>
+                <div class="comic-stream">
+                    <img class="comic-panel-img auto-img" src="./1000181449.jpg" data-base="1000181449" alt="Story Frame 1">
+                    <img class="comic-panel-img auto-img" src="./1000181450.jpg" data-base="1000181450" alt="Story Frame 2">
+                    <img class="comic-panel-img auto-img" src="./1000181451.jpg" data-base="1000181451" alt="Story Frame 3">
+                </div>
+                <div class="btn-group">
+                    <button class="diary-btn" onclick="navigateToPage(2)">Back</button>
+                    <button class="diary-btn" onclick="navigateToPage(4)">Next Page ➔</button>
+                </div>
+            </div>
+
+            <div id="diary-page-4" class="diary-page">
+                <div class="letter-heading">Happy 1 Year, Vaveeh! 🙃💋</div>
+                <div class="letter-body">
+                    vaveeeh 🙃 
+                    Inn nammal commit aayitt 1 year thikayuaahn enikkariyaam ee one yearil thanneh namukk koreeh maattan vann koreeh close aayi 2 perkum angottum ingottum geevanaahn enn manasilaayi anganeh koreeh koreeh. 
+                    
+                    1 year aayi ennittuum nammal anganeh idi onnum vechittillah 🙃 ee 1 year namukk inim koreeh ang aakkanam like kalyaanokke kaich oru kochokke venam 🙈. 
+                    
+                    Enikk nteh saadhapppaneh athaayath oru kunj vaaveneh kittit oru Varsham aayi the bestest decision I ever made like nteh life thanneh maari poyaah aa oru momentin innekk one year aayi 🙃💋 thank you vaveeh nteh koodeh ninnathin nthokke preshnondaayitum nteh kai vidaand ninnathin nteh ponnaahn 💋💋💋 
+                    
+                    i loveeee youuuuuuuu sooooo muchhhhh chakkareeeh 🙃💋💋💋 nneh ithrom happy aakkiyathinum nteh life thanneh change aakkiyathinum ellathinum 🙈💋
+                </div>
+                <div class="timer-container">
+                    <div class="timer-title">Time We've Spent Together ❤️</div>
+                    <div id="counter" class="timer-display">Calculating time...</div>
+                </div>
+                <div class="btn-group">
+                    <button class="diary-btn" onclick="navigateToPage(3)">Back</button>
+                    <button class="diary-btn" onclick="navigateToPage(5)">Final Surprise ➔</button>
+                </div>
+            </div>
+
+            <div id="diary-page-5" class="diary-page">
+                <div class="letter-heading" style="text-align: center;">My Promise To You 🔐</div>
+                <div id="scratch-instruction" class="scratch-hint">Scratch the card to reveal... ✨</div>
+                
+                <div class="scratch-container">
+                    <img id="scratch-target" class="scratch-target-img auto-img" src="./1000180713.jpg" data-base="1000180713" alt="Promise Card">
+                    <canvas id="scratch-canvas"></canvas>
+                </div>
+
+                <div id="promise-message" class="promise-text">
+                    I will keep the promise no matter what happens I will make it here with you babee 🙃💋
+                </div>
+                <div id="final-note" class="final-heartfelt-note">
+                    ponnaah koreeh divasayi oro preshnangal kaaranam ponn karyanund njnum karayanund but oru kaaryam shredhichaah vaava nammal angottum ingottum vitt povunnillah that's what a true love geevanaahn angottum ingottum even though maala pottich erinj it hurts but njnum thett kaaran aahn anganeh parayatharn in this one year anniversary I want to say sorry babee namukk onnudeh 1 il ninn thudangiyaaloh like ellaam marann aadhyam Muthal ulla oru life
+                </div>
+                <div style="text-align: center; margin-top: 10px;">
+                    <button class="diary-btn" onclick="navigateToPage(4)">Back</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. STABLE NAVIGATION MECHANISM
+        function navigateToPage(targetPageNumber) {
+            const pages = document.querySelectorAll('.diary-page');
+            pages.forEach(p => { p.style.display = 'none'; });
+
+            const targetPage = document.getElementById('diary-page-' + targetPageNumber);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                if (targetPageNumber === 5) {
+                    setTimeout(initScratchCard, 80);
+                }
+            }
+        }
+
+        // 2. LIVE TIMER CHRONO (Tracks exactly from July 12, 2025)
+        const targetTimeMarker = new Date("July 12, 2025 00:00:00").getTime();
+        setInterval(function() {
+            const currentTime = new Date().getTime();
+            const timeDifference = currentTime - targetTimeMarker;
+            
+            const daysCount = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const hoursCount = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutesCount = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+            const secondsCount = Math.floor((timeDifference % (1000 * 60)) / 1000);
+            
+            const counterBox = document.getElementById("counter");
+            if (counterBox) {
+                counterBox.innerHTML = daysCount + " Days " + hoursCount + "h " + minutesCount + "m " + secondsCount + "s";
+            }
+        }, 1000);
+
+        // 3. SECURE FALLBACK ENGINE (Matches any capitalization or format issue instantly)
+        function forceLoadImages() {
+            const extensions = ['./', ''];
+            const formats = ['.jpg', '.png', '.jpeg', '.PNG', '.JPG', '.JPEG'];
+            
+            document.querySelectorAll('.auto-img').forEach(img => {
+                const base = img.getAttribute('data-base');
+                if (!base) return;
+
+                let prefixIdx = 0;
+                let formatIdx = 0;
+
+                function tryLoad() {
+                    if (prefixIdx < extensions.length) {
+                        const pathPrefix = extensions[prefixIdx];
+                        const fileFormat = formats[formatIdx];
+                        
+                        img.src = pathPrefix + base + fileFormat;
+
+                        formatIdx++;
+                        if (formatIdx >= formats.length) {
+                            formatIdx = 0;
+                            prefixIdx++;
+                        }
+                    } else {
+                        img.onerror = null; // Kill infinite loops gracefully if image file doesn't exist
+                    }
+                }
+
+                img.onerror = tryLoad;
+                tryLoad(); // Force active diagnostic load
+            });
+        }
+        
+        window.addEventListener('DOMContentLoaded', forceLoadImages);
+
+        // 4. TOUCH-RESPONSIVE SCRATCH MATRIX
+        let canvasInitialized = false;
+        function initScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            if (!canvas || canvasInitialized) return;
+            
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const frame = canvas.parentElement;
+            
+            canvas.width = frame.clientWidth;
+            canvas.height = frame.clientHeight;
+
+            ctx.fillStyle = '#d3b2b6';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = 'rgba(255,255,255,0.35)';
+            for (let horizontal = 0; horizontal < canvas.width; horizontal += 20) {
+                for (let vertical = 0; vertical < canvas.height; vertical += 20) {
+                    ctx.beginPath();
+                    ctx.arc(horizontal, vertical, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            let activeDrawing = false;
+            canvasInitialized = true;
+
+            function executionScratch(event) {
+                if (!activeDrawing) return;
+                event.preventDefault();
+                
+                const boundaryRect = canvas.getBoundingClientRect();
+                const pointerX = (event.clientX || (event.touches && event.touches[0].clientX)) - boundaryRect.left;
+                const pointerY = (event.clientY || (event.touches && event.touches[0].clientY)) - boundaryRect.top;
+
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(pointerX, pointerY, 25, 0, Math.PI * 2);
+                ctx.fill();
+                
+                verifyRevealDensity();
+            }
+
+            function verifyRevealDensity() {
+                const mapData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                let transparentPixelsCount = 0;
+                
+                for (let alphaIndex = 3; alphaIndex < mapData.data.length; alphaIndex += 4) {
+                    if (mapData.data[alphaIndex] === 0) transparentPixelsCount++;
+                }
+                
+                const overallPercentage = (transparentPixelsCount / (mapData.width * mapData.height)) * 100;
+                if (overallPercentage > 35) {
+                    canvas.style.transition = 'opacity 0.4s ease-out';
+                    canvas.style.opacity = '0';
+                    
+                    document.getElementById('promise-message').style.display = 'block';
+                    document.getElementById('final-note').style.display = 'block';
+                    document.getElementById('scratch-instruction').innerText = "Look at us! 😍";
+                    
+                    setTimeout(() => { canvas.style.display = 'none'; }, 400);
+                }
+            }
+
+            canvas.addEventListener('mousedown', () => activeDrawing = true);
+            canvas.addEventListener('mouseup', () => activeDrawing = false);
+            canvas.addEventListener('mouseleave', () => activeDrawing = false);
+            canvas.addEventListener('mousemove', executionScratch);
+            
+            canvas.addEventListener('touchstart', () => activeDrawing = true);
+            canvas.addEventListener('touchend', () => activeDrawing = false);
+            canvas.addEventListener('touchmove', executionScratch, { passive: false });
+        }
+    </script>
+</body>
+</html>
